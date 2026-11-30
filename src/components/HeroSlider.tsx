@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Atom, FlaskConical, QrCode, BookMarked } from 'lucide-react';
 import type { HeroSlide } from '../data';
 
 interface HeroSliderProps {
@@ -143,6 +143,22 @@ export function HeroSlider({ slides, children }: HeroSliderProps) {
           className="heritage-pattern-overlay pointer-events-none absolute inset-0 z-20"
           aria-hidden="true"
         />
+
+        {/* Decorative Chemical & Heritage Icons */}
+        <div className="absolute top-6 right-6 z-30 hidden lg:flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3D3A]/70 border border-[#E2B857]/40 text-[#E2B857] backdrop-blur-md shadow-sm" title="Nguyên tố hóa học">
+            <Atom className="h-5 w-5 animate-spin" style={{ animationDuration: '15s' }} />
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3D3A]/70 border border-[#E2B857]/40 text-[#E2B857] backdrop-blur-md shadow-sm" title="Phản ứng hóa học">
+            <FlaskConical className="h-5 w-5" />
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3D3A]/70 border border-[#E2B857]/40 text-[#E2B857] backdrop-blur-md shadow-sm" title="Mã QR Di sản">
+            <QrCode className="h-5 w-5" />
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3D3A]/70 border border-[#E2B857]/40 text-[#E2B857] backdrop-blur-md shadow-sm" title="Hộ chiếu số">
+            <BookMarked className="h-5 w-5" />
+          </div>
+        </div>
 
         {/* Fixed Content Overlay */}
         <div className="relative z-30 mx-auto flex min-h-[430px] max-w-6xl flex-col justify-end px-4 py-10 sm:min-h-[500px] sm:px-6 sm:py-14 lg:min-h-[540px]">

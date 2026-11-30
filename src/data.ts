@@ -41,13 +41,30 @@ export interface TramDiSan {
   diaPhuong: string;
   anh: string;
   moTaNgan: string;
+  tagline?: string;
+  nghienCuuStem?: string;
+  cauHoiKhamPha?: string;
   kienThuc: KienThucKhoaHoc;
+  bangSoSanh?: {
+    headers: string[];
+    rows: string[][];
+  };
+  anhSoDo?: string;
+  videoUrl?: string;
   video: {
     youtubeId: string; // Mã video YouTube (11 ký tự)
     tieuDe: string;
     thoiLuong: string;
   };
   autoplay?: boolean;
+  chemFlip?: {
+    front: string;
+    back: string;
+  }[];
+  banCoBiet?: {
+    tieuDe: string;
+    noiDung: string;
+  }[];
   cauHoi: CauHoi[];
 }
 
@@ -92,26 +109,24 @@ export interface ProjectInfo {
 }
 
 export const PROJECT_INFO: ProjectInfo = {
-  tenDuAn: 'HỘ CHIẾU DU LỊCH KHOA HỌC 4.0',
-  tenPhu: 'Bảo Tàng Khoa Học Số: Di Sản & Tri Thức',
-  khauHieu:
-    'Chạm mã QR tại mỗi miền di sản — giải mã quy luật tự nhiên, sưu tầm dấu ấn tri thức STEM Việt Nam.',
+  tenDuAn: 'HỘ CHIẾU DU LỊCH HÓA HỌC TỈNH NINH BÌNH',
+  tenPhu: 'Bảo Tàng Khoa Học Số: Di Sản & Hóa Học',
+  khauHieu: 'Khám phá di sản – Giải mã hóa học – Kết nối tri thức.',
   anhBia: '/src/assets/images/hero_trangan_sunrise_1795513151468.jpg',
   heroSlides: [
     { url: '/src/assets/images/hero_trangan_sunrise_1795513151468.jpg', nhan: 'Tràng An – Ninh Bình' },
-    { url: '/src/assets/images/station_tamchuc_mountain_1795513152761.jpg', nhan: 'Tam Chúc – Hà Nam' },
+    { url: '/src/assets/images/station_tamchuc_mountain_1795513152761.jpg', nhan: 'Tam Chúc – Ninh Bình' },
     { url: '/src/assets/images/station_cucphuong_forest_1795513153287.jpg', nhan: 'Cúc Phương – Ninh Bình' },
   ],
-  // TODO: kiểm tra lại — Cập nhật thông tin chính xác của nhóm thực hiện và trường học
   nhomThucHien: {
-    tenNhom: 'Nhóm Nghiên Cứu STEM Di Sản & Tri Thức',
-    donVi: 'Dự án thi Khoa học Kỹ thuật & STEM Cấp Quốc gia',
+    tenNhom: 'Nhóm Nghiên Cứu Hóa Học Di Sản & Tri Thức',
+    donVi: 'Dự án Hộ chiếu Du lịch Hóa học Tỉnh Ninh Bình',
     gioiThieu:
-      'Dự án kết hợp giữa bảo tồn di sản văn hóa – thiên nhiên vùng châu thổ sông Hồng (Hà Nam, Ninh Bình, Nam Định) với giáo dục STEM hiện đại thông qua mô hình hộ chiếu số tương tác trên thiết bị di động.',
+      'Dự án kết hợp giữa bảo tồn di sản văn hóa – thiên nhiên tỉnh Ninh Bình với giáo dục hóa học hiện đại thông qua mô hình hộ chiếu số tương tác.',
     thanhVien: [
-      { hoTen: 'Thành viên 01 (Cập nhật họ tên)', vaiTro: 'Nghiên cứu nội dung Địa chất – Hóa học' },
+      { hoTen: 'Thành viên 01 (Cập nhật họ tên)', vaiTro: 'Nghiên cứu nội dung Hóa vô cơ & Khoáng vật' },
       { hoTen: 'Thành viên 02 (Cập nhật họ tên)', vaiTro: 'Thiết kế hệ thống QR & Bảo tàng số' },
-      { hoTen: 'Giáo viên hướng dẫn (Cập nhật họ tên)', vaiTro: 'Cố vấn chuyên môn STEM' },
+      { hoTen: 'Giáo viên hướng dẫn (Cập nhật họ tên)', vaiTro: 'Cố vấn chuyên môn Hóa học' },
     ],
   },
 };
@@ -120,25 +135,25 @@ export const CLUSTERS: CumTram[] = [
   {
     id: 'cum-1',
     soThuTu: 'Cụm 01',
-    ten: 'Hà Nam & Ninh Bình',
-    chuDe: 'Địa chất – Khoáng vật',
-    moTa: 'Khám phá quá trình kiến tạo núi đá vôi trầm tích, phản ứng hòa tan tạo hang động Karst và cân bằng thủy văn hồ cổ.',
+    ten: 'CỤM I — MẬT MÃ CỦA VẬT CHẤT',
+    chuDe: 'Hóa học vô cơ và khoáng vật',
+    moTa: 'Khám phá khoáng vật SiO₂, đá vôi CaCO₃, hệ thống nước ngọc học Tam Chúc và công nghệ luyện kim hợp kim đồng.',
     mauDau: '#137A6F',
   },
   {
     id: 'cum-2',
     soThuTu: 'Cụm 02',
-    ten: 'Ninh Bình Sinh Thái',
-    chuDe: 'Đa dạng sinh học & Bảo tồn', // TODO: kiểm tra lại tên cụm
-    moTa: 'Giải mã hệ sinh thái đất ngập nước, quang học tự nhiên trong hang động và thảm rừng nguyên sinh trên nền đá vôi.',
+    ten: 'CỤM II — MẬT MÃ CỦA CẤU TRÚC',
+    chuDe: 'Hóa học cấu trúc và vật liệu',
+    moTa: 'Nghiên cứu cấu trúc Protein tơ lụa, Cellulose sợi cói, Tinh bột hạt gạo và mạng tinh thể ion NaCl.',
     mauDau: '#B07A1C',
   },
   {
     id: 'cum-3',
     soThuTu: 'Cụm 03',
-    ten: 'Nam Định Di Sản & Biển',
-    chuDe: 'Làng nghề – Vật liệu & Biển đảo', // TODO: kiểm tra lại tên cụm
-    moTa: 'Tìm hiểu luyện kim đúc đồng Tống Xá, polyme tự nhiên, kết tinh muối biển và hệ sinh thái rừng ngập mặn Xuân Thủy.',
+    ten: 'CỤM III — MẬT MÃ CỦA SỰ CHUYỂN HÓA',
+    chuDe: 'Hóa học ứng dụng và môi trường',
+    moTa: 'Khám phá enzyme nước mắm, hấp phụ rừng ngập mặn Xuân Thủy, quang hợp rừng Cúc Phương và silicate gốm Bồ Bát.',
     mauDau: '#1F6F8B',
   },
 ];
@@ -182,6 +197,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Núi Ngăm – Dấu tích trầm tích cổ',
     diaPhuong: 'Thanh Liêm, Hà Nam',
     anh: '/src/assets/images/station_tamchuc_mountain_1795513152761.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Ngọn núi đá trầm tích đứng bên dòng sông Đáy, lưu giữ dấu ấn vận động kiến tạo và phong hóa cơ – hóa học hàng trăm triệu năm.',
     kienThuc: {
@@ -296,6 +316,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Tam Chúc – Hồ Karst & Thủy văn',
     diaPhuong: 'Ba Sao, Kim Bảng, Hà Nam',
     anh: '/src/assets/images/station_tamchuc_mountain_1795513152761.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Lòng chảo Karst ngập nước được ví như "Vịnh Hạ Long trên cạn", nơi hệ đệm cacbonat giữ cho nguồn nước luôn trong xanh ổn định.',
     kienThuc: {
@@ -415,6 +440,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Tam Cốc – Hang Múa: Quang học & Đỉnh Karst',
     diaPhuong: 'Ninh Hải, Hoa Lư, Ninh Bình',
     anh: '/src/assets/images/station_karst_cave_1795513152972.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Sự giao thoa giữa ánh sáng tự nhiên, mặt nước sông Ngô Đồng và hệ thực vật chịu hạn đặc biệt trên đỉnh núi đá vôi.',
     kienThuc: {
@@ -483,6 +513,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Vườn Quốc gia Cúc Phương',
     diaPhuong: 'Nho Quan, Ninh Bình',
     anh: '/src/assets/images/station_cucphuong_forest_1795513153287.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Vườn quốc gia đầu tiên của Việt Nam — bảo tàng sống về đa dạng sinh học rừng mưa nhiệt đới trên núi đá vôi và cây cổ thụ nghìn năm.',
     kienThuc: {
@@ -550,6 +585,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Làng đúc đồng Tống Xá',
     diaPhuong: 'Yên Xá, Ý Yên, Nam Định',
     anh: '/src/assets/images/station_tongxa_bronze_1795513153170.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Tinh hoa luyện kim hơn 900 năm tuổi với công nghệ nấu chảy hợp kim đồng – thiếc ở nhiệt độ cao và khuôn đất sét chịu nhiệt.',
     kienThuc: {
@@ -669,6 +709,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Làng ươm tơ Cổ Chất',
     diaPhuong: 'Phương Định, Trực Ninh, Nam Định',
     anh: '/src/assets/images/station_cucphuong_forest_1795513153287.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Khám phá cấu trúc protein tự nhiên của sợi tơ tằm bên dòng sông Ninh Cơ — loại sợi sinh học nhẹ, bền và thoáng khí bậc nhất.',
     kienThuc: {
@@ -795,6 +840,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Vườn Quốc gia Xuân Thủy',
     diaPhuong: 'Giao Thủy, Nam Định',
     anh: '/src/assets/images/station_xuanthuy_salt_1795513154146.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Khu Ramsar đầu tiên của Đông Nam Á — thành lũy xanh rừng ngập mặn cửa sông Hồng với cơ chế lọc mặn và rễ thở kỳ diệu.',
     kienThuc: {
@@ -863,6 +913,11 @@ export const STATIONS: TramDiSan[] = [
     ten: 'Bảo tàng Tri thức Xanh & Kinh tế tuần hoàn',
     diaPhuong: 'Châu thổ Sông Hồng (Trạm Tổng kết)',
     anh: '/src/assets/images/hero_trangan_sunrise_1795513151468.jpg',
+    video: {
+      youtubeId: 'M7lc1UVf-VE',
+      tieuDe: 'Video trải nghiệm trạm di sản',
+      thoiLuong: '03:00',
+    },
     moTaNgan:
       'Trạm đích kết nối toàn bộ hành trình Địa chất – Sinh thái – Vật liệu bản địa hướng tới phát triển bền vững và du lịch thông minh 4.0.',
     kienThuc: {
